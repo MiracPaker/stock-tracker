@@ -1,10 +1,72 @@
 [
   {
-    "site": "zara",
-    "name": "Çift Taraflı Suni Kürk Bomber Ceket",
-    "url": "https://www.zara.com/tr/tr/cift-tarafli-suni-kurk-bomber-ceket-p00993400.html?v1=503417196",
-    "productId": "503417196",
-    "store": "11766",
+    "site": "bershka",
+    "name": "Yıkama efektli, yamalı, kısa kollu tişört",
+    "url": "https://www.bershka.com/tr/yıkama-efektli-yamalı-kısa-kollu-tişört-c0p226927367.html?colorId=802",
+    "size": "M"
+  }
+]
+[
+  {
+    "site": "bershka",
+    "name": "Yıkama efektli, yamalı, kısa kollu tişört",
+    "url": "https://www.bershka.com/tr/yıkama-efektli-yamalı-kısa-kollu-tişört-c0p226927367.html?colorId=802",
+    "size": "S"
+  }
+]
+[
+  {
+    "site": "bershka",
+    "name": "beyaz desenli uzun kollu",
+    "url": "https://www.bershka.com/tr/uzun-kollu-baskılı-tişört-c0p228480477.html?colorId=252",
+    "size": "S"
+  }
+]
+[
+  {
+    "site": "bershka",
+    "name": "beyaz desenli uzun kollu",
+    "url": "https://www.bershka.com/tr/uzun-kollu-baskılı-tişört-c0p228480477.html?colorId=252",
+    "size": "M"
+  }
+]
+[
+  {
+    "site": "bershka",
+    "name": "siyah desenli uzun kollu",
+    "url": "https://www.bershka.com/tr/uzun-kollu-baskılı-tişört-c0p228480475.html?colorId=200",
+    "size": "M"
+  }
+]
+[
+  {
+    "site": "bershka",
+    "name": "siyah desenli uzun kollu",
+    "url": "https://www.bershka.com/tr/uzun-kollu-baskılı-tişört-c0p228480475.html?colorId=200",
+    "size": "S"
+  }
+]
+[
+  {
+    "site": "bershka",
+    "name": "spiderman",
+    "url": https://www.bershka.com/tr/spider-man-baskılı-kontrast-t-shirt-c0p226927186.html?colorId=800,
+    "size": "M"
+  }
+]
+[
+  {
+    "site": "bershka",
+    "name": "siyah uzun kollu",
+    "url": https://www.bershka.com/tr/reglan-kol-uzun-kollu-tişört-c0p240939836.html?colorId=800,
+    "size": "M"
+  }
+]
+[
+  {
+    "site": "bershka",
+    "name": "lacivert uzun kollu",
+    "url": https://www.bershka.com/tr/reglan-kol-uzun-kollu-tişört-c0p240939836.html?colorId=401,
     "size": "M"
   }
 ]
