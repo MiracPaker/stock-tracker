@@ -17,7 +17,7 @@ report = []
 for item in results:
     key = f"{item['url']}|{item['size']}"
     status = "🟢 STOKTA" if item["instock"] else "🔴 stokta yok"
-    report.append(f"{status} - {item['name']} ({item['size']})")
+    report.append(f"{status} - {item['name']} ({item['size']})\n{item['url']}\n")
     print(report[-1])
 
     # Yalnızca "yok -> var" geçişinde bildirim gönder
