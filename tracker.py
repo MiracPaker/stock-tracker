@@ -1,32 +1,45 @@
-import json
-import sys
+name: Stock Tracker
 
-from app.checker import check
-from app.notifier import send
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
 
-try:
-    with open("state.json", encoding="utf-8") as file:
-        state = json.load(file)
-except (FileNotFoundError, json.JSONDecodeError):
-    state = {}
+permissions:
+  contents: write
 
-results, errors = check()
+concurrency:
+  group: stock-tracker
 
-for item in results:
-    key = f"{item['url']}|{item['size']}"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
 
-    # Yalnızca "yok -> var" geçişinde bildirim gönder
-    if item["instock"] and not state.get(key):
-        if not send(f"🟢 STOĞA GİRDİ\n\n{item['name']}\n\nBeden: {item['size']}\n\n{item['url']}"):
-            errors.append(f"{item['name']}: Telegram mesajı gönderilemedi")
-            continue
+    steps:
+      - uses: actions/checkout@v4
 
-    state[key] = item["instock"]
-    print(item["name"], item["size"], "STOKTA" if item["instock"] else "yok")
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-with open("state.json", "w", encoding="utf-8") as file:
-    json.dump(state, file, ensure_ascii=False, indent=2)
+      - name: Paketleri Kur
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
 
-if errors:
-    print("\n".join(errors))
-    sys.exit(1)
+      - name: Tracker Çalıştır
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          HEADLESS: "0"
+          PYTHONUNBUFFERED: "1"
+        run: xvfb-run -a python tracker.py
+
+      - name: Durumu Kaydet
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet || (git commit -m "state güncelle" && git pull --rebase && git push)
